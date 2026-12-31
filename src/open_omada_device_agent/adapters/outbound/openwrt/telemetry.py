@@ -330,9 +330,10 @@ def _wireless_info(
     radio_mode = config.get("hwmode") or config.get("mode") or radio.get("hwmode")
     if radio_mode not in (None, ""):
         info["rdMode"] = str(radio_mode)
-    tx_power = config.get("txpower") or radio.get("txpower")
-    if tx_power not in (None, ""):
-        info["txPower"] = str(tx_power)
+    tx_power = _optional_int(config.get("txpower"), radio.get("txpower"))
+    if tx_power is not None:
+        # Omada 6.4 drops the last three characters before parsing the number.
+        info["txPower"] = f"{tx_power}dBm"
     station_total = sum(_station_count(interface) for interface in interfaces)
     if station_total:
         info["staNum"] = station_total

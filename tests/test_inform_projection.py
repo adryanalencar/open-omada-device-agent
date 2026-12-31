@@ -13,7 +13,8 @@ def test_inform_assembler_separates_observation_from_wire_projection():
 
     body = assembler.build(need_reply=True, uptime=12)
 
-    assert body["deviceInfo"]["upTime"] == "12"
+    assert body["deviceInfo"]["upTime"] == "0 days 00:00:12"
+    assert body["lanInfo"]["rate"] == "100"
     assert body["deviceInfo"]["isFactory"] is False
     assert body["clients"] == [{"mac": "aa:bb:cc:dd:ee:ff"}]
     assert body["wSettings_2G"] == {"ch": "6"}
@@ -44,7 +45,7 @@ def test_inform_assembler_projects_portal_auth_clients():
 
 def test_inform_assembler_preserves_device_uptime_when_adapter_reports_it():
     assembler = InformAssembler(
-        device_info=lambda: {"name": "ap", "upTime": 99},
+        device_info=lambda: {"name": "ap", "upTime": 93784},
         lan=LanObservation(rate=100.0, duplex=1, port="LAN"),
         clients=lambda: (),
         client_projection=lambda clients: [],
@@ -53,4 +54,4 @@ def test_inform_assembler_preserves_device_uptime_when_adapter_reports_it():
 
     body = assembler.build(need_reply=False, uptime=12)
 
-    assert body["deviceInfo"]["upTime"] == "99"
+    assert body["deviceInfo"]["upTime"] == "1 days 02:03:04"
