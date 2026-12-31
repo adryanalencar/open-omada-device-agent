@@ -34,7 +34,7 @@ class InformAssembler:
             "needReply": 1 if need_reply else 0,
             "deviceInfo": info,
             "lanInfo": {
-                "rate": str(self._lan.rate),
+                "rate": str(int(self._lan.rate)),
                 "duplex": self._lan.duplex,
                 "port": self._lan.port,
             },
@@ -57,7 +57,15 @@ class InformAssembler:
 def _uptime_value(value: Any, *, fallback: int) -> str:
     if value not in (None, ""):
         try:
-            return str(max(0, int(float(value))))
+            return _format_uptime(int(float(value)))
         except (TypeError, ValueError):
             return str(value)
-    return str(max(0, fallback))
+    return _format_uptime(fallback)
+
+
+def _format_uptime(seconds: int) -> str:
+    """Format seconds as ``D days HH:MM:SS``, the form Omada 6.4 parses."""
+    minutes, second = divmod(max(0, seconds), 60)
+    hours, minute = divmod(minutes, 60)
+    days, hour = divmod(hours, 24)
+    return f"{days} days {hour:02}:{minute:02}:{second:02}"

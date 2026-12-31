@@ -1,3 +1,4 @@
+import re
 import time
 from types import SimpleNamespace
 
@@ -127,7 +128,7 @@ def test_post_adoption_inform_is_not_factory_and_requests_reply_when_asked():
 
     assert body["needReply"] == 1
     assert body["deviceInfo"]["isFactory"] is False
-    assert int(body["deviceInfo"]["upTime"]) >= 4
+    assert re.fullmatch(r"\d+ days \d{2}:\d{2}:\d{2}", body["deviceInfo"]["upTime"])
     assert body["deviceInfo"]["model"]
 
 

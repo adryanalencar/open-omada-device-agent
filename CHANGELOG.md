@@ -24,6 +24,11 @@ All notable project changes will be documented in this file.
 - Unsupported AP `SET_REQUEST` keys now return a local config error instead of
   being silently acknowledged.
 
+### Fixed
+
+- Inform `upTime`, `txPower` and `lanInfo.rate` now use the formats Omada
+  Network Application 6.4 parses.
+
 ### Documentation
 
 - Reworked ECSP protocol and lifecycle documentation around Mermaid sequence diagrams for clearer transport, ordering, authentication, configuration, reconnect, and managed-rediscovery flows.

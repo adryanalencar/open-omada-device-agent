@@ -73,7 +73,7 @@ def test_maps_openwrt_wireless_status_to_omada_inform_keys():
         "ch": "11",
         "bw": "HT20",
         "rdMode": "11g",
-        "txPower": "17",
+        "txPower": "17dBm",
         "staNum": 1,
     }
     assert payload["ssidStats_2G"] == [
